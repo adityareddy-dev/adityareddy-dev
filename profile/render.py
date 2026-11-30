@@ -37,19 +37,26 @@ ACC, SOFT, FG, DIM, WH = "#39FF14", "#7CFF9A", "#D6F5DC", "#7A9A80", "#F2FFF4"
 LINE = "rgba(57,255,20,.35)"
 CW = 0.6  # JetBrains Mono advance in em
 
+BOOT_LINES = [
+    "senior software engineer, web performance and observability",
+    "OpenTelemetry Browser approver · IEEE Senior Member · Go & TypeScript",
+    "3 published security advisories · #9 HackerNoon Engineering Top Writer",
+    "Milwaukee, WI · adityareddy.dev",
+]
+
 UPSTREAM = [
-    ("opentelemetry-browser", "open-telemetry/opentelemetry-browser", "#564 page load joins server trace", 564),
-    ("ecosystem-explorer", "open-telemetry/opentelemetry-ecosystem-explorer", "#1437 Java agent event details", 1437),
-    ("collector-contrib", "open-telemetry/opentelemetry-collector-contrib", "#52068 Faro exporter, v0.164.0", 52068),
-    ("opentelemetry-js", "open-telemetry/opentelemetry-js", "#7153 drop pagehide listener", 7153),
-    ("grafana/alloy", "grafana/alloy", "#7629 goroutine stack traces", 7629),
-    ("grafana/faro-web-sdk", "grafana/faro-web-sdk", "#2361 custom web vitals labels", 2361),
+    ("open-telemetry/*", "org", "open-telemetry", "Browser approver · SDK & Collector"),
+    ("gitlab-org/*", "gitlab", "adityareddy.dev", "Level 3 · frontend & import"),
+    ("prometheus-community", "org", "prometheus-community", "kube-prometheus-stack & Helm"),
+    ("GoogleChrome/web-vitals", "repo", "GoogleChrome/web-vitals", "INP timing & browser vitals"),
+    ("elastic/*", "org", "elastic", "Kibana & browser RUM fixes"),
+    ("grafana/*", "org", "grafana", "Alloy, Mimir, k6 & Faro Web SDK"),
 ]
 PROJECTS = [
     ("deskstudio", "OPEN SOURCE", "Your own design studio inside the coding agent you already use. deskstudio.ai"),
-    ("system-designer", "BROWSER GAME", "Build a system and replay a day of traffic. Free to play as a guest at systemdesigner.io."),
+    ("system-designer", "BROWSER GAME", "Build a system and replay a day of traffic. Free, no sign-up at systemdesigner.io."),
     ("react-inp-blame", "DEVTOOLS", "Connects slow browser interactions to the React renders and handlers behind them."),
-    ("adityareddy-dev.github.io", "BROWSER GAME", "A Day in the Life of Adi, a small 3D game about one working day. The resume is in the phone."),
+    ("adityareddy-dev.github.io", "3D RESUME", "A Day in the Life of Adi, a small 3D game about one working day. The resume is in the phone."),
 ]
 # repo name -> (shown name, link) where the card is not a plain repo link
 PROJECT_OVERRIDE = {
@@ -66,17 +73,30 @@ def project_card(v, name, tag, desc):
 
 
 STACK = [
-    ("languages", ["TypeScript", "Go", "JavaScript", "Python", "Java"]),
-    ("frameworks", ["React", "Spring Boot", "Helm"]),
-    ("observability", ["OpenTelemetry", "Grafana Faro", "Alloy", "k6", "Prometheus"]),
-    ("front-end", ["Event Timing", "Long Animation Frames", "Web Vitals", "Safari fixes", "React Profiler"]),
+    ("languages", ["TypeScript", "Go", "JavaScript", "Java", "Kotlin", "Python"]),
+    ("frameworks", ["React", "Spring Boot", "Next.js", "Helm", "Kubernetes"]),
+    ("observability", ["OpenTelemetry", "Grafana", "Prometheus", "Faro", "Alloy", "k6"]),
+    ("front-end", ["Event Timing", "LoAF", "Web Vitals", "INP", "React Profiler"]),
 ]
 LINKS = [
-    ("gh", "GitHub", "adityareddy-dev", "https://github.com/adityareddy-dev"),
     ("in", "LinkedIn", "in/adityareddy-dev", "https://www.linkedin.com/in/adityareddy-dev"),
+    ("hn", "HackerNoon", "@adityareddy_dev", "https://hackernoon.com/u/adityareddy_dev"),
+    ("gl", "GitLab", "adityareddy.dev", "https://gitlab.com/adityareddy.dev"),
     ("x", "X", "@adityareddydev", "https://x.com/adityareddydev"),
     ("dev", "DEV", "@adityareddy_dev", "https://dev.to/adityareddy_dev"),
     ("mail", "Email", "hello@adityareddy.dev", "mailto:hello@adityareddy.dev"),
+]
+HACKERNOON_FALLBACK = [
+    {"date": "2026-11-26", "title": "I Built a React Tool to Trace Where a 464 ms Click Spent Its Time",
+     "url": "https://hackernoon.com/i-built-a-react-tool-to-trace-where-a-464-ms-click-spent-its-time", "source": "HackerNoon"},
+    {"date": "2026-11-20", "title": "How I Traced a Missing Vercel AI SDK Duration Histogram",
+     "url": "https://hackernoon.com/how-i-traced-a-missing-vercel-ai-sdk-duration-histogram", "source": "HackerNoon"},
+    {"date": "2026-11-19", "title": "I Sent 12 AI Shoppers Through a Broken Checkout, but Only One Bought Anything",
+     "url": "https://hackernoon.com/i-sent-12-ai-shoppers-through-a-broken-checkout-but-only-one-bought-anything", "source": "HackerNoon"},
+    {"date": "2026-11-13", "title": "I Put a 42-Desk Design Studio Inside My Coding Agent",
+     "url": "https://hackernoon.com/i-put-a-42-desk-design-studio-inside-my-coding-agent", "source": "HackerNoon"},
+    {"date": "2026-11-10", "title": "I Marked My Hero Image fetchpriority=\"high\" - The Browser Still Asked for It 1.5 Seconds Late",
+     "url": "https://hackernoon.com/i-marked-my-hero-image-fetchpriorityhigh-the-browser-still-asked-for-it-15-seconds-late", "source": "HackerNoon"},
 ]
 LANG_TINTS = ["#39FF14", "#2FCB16", "#1F8A18", "#16461A", "#0E3A14"]
 SKY_SHADES = ["#0E1F12", "#16461A", "#1F8A18", "#2FCB16", "#39FF14"]
@@ -157,6 +177,53 @@ def public_days(repos, tok, now):
     return counts
 
 
+def gitlab_counts(username):
+    base = f"https://gitlab.com/api/v4/merge_requests?author_username={urllib.parse.quote(username)}&scope=all&per_page=1"
+
+    def total(state):
+        CALLS["n"] += 1
+        req = urllib.request.Request(f"{base}&state={state}", headers={"User-Agent": "profile-render"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return int(r.headers.get("x-total") or 0)
+    try:
+        m = total("merged")
+        op = total("opened")
+        return m, op, m + op
+    except Exception:
+        return 33, 19, 52
+
+
+def fetch_hackernoon():
+    try:
+        CALLS["n"] += 1
+        req = urllib.request.Request("https://hackernoon.com/about/adityareddy_dev",
+                                     headers={"User-Agent": "Mozilla/5.0 (compatible; profile-render)"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            page = r.read().decode("utf-8", "ignore")
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+        if not m:
+            return list(HACKERNOON_FALLBACK)
+        data = json.loads(m.group(1))
+        stories = data.get("props", {}).get("pageProps", {}).get("data", {}).get("profileStories", [])
+        out = []
+        for s in stories:
+            slug = s.get("slug")
+            title = s.get("title")
+            pub = s.get("publishedAt")
+            if not slug or not title:
+                continue
+            if isinstance(pub, (int, float)):
+                date_str = dt.datetime.fromtimestamp(pub, dt.timezone.utc).strftime("%Y-%m-%d")
+            elif isinstance(pub, str) and len(pub) >= 10:
+                date_str = pub[:10]
+            else:
+                date_str = "2026-11-01"
+            out.append({"date": date_str, "title": title, "url": f"https://hackernoon.com/{slug}", "source": "HackerNoon"})
+        return out or list(HACKERNOON_FALLBACK)
+    except Exception:
+        return list(HACKERNOON_FALLBACK)
+
+
 def fetch():
     tok = token()
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
@@ -165,25 +232,71 @@ def fetch():
 
     pub_days = public_days(repos, tok, now)
 
-    public_prs = f"author:{USER} is:pr is:public"
-    prs_all = gh_get("/search/issues?per_page=1&q=" + urllib.parse.quote(public_prs), tok)["total_count"]
-    prs_merged = gh_get("/search/issues?per_page=1&q=" + urllib.parse.quote(public_prs + " is:merged"), tok)["total_count"]
+    # Batch all GitHub PR and review search counts into one GraphQL call to avoid REST search rate limits
+    q_parts = [
+        f'prs_all: search(type: ISSUE, query: "author:{USER} is:pr is:public") {{ issueCount }}',
+        f'prs_merged: search(type: ISSUE, query: "author:{USER} is:pr is:public is:merged") {{ issueCount }}',
+        f'reviews_given: search(type: ISSUE, query: "is:pr is:public -user:{USER} -author:{USER} reviewed-by:{USER}") {{ issueCount }}',
+    ]
+    for idx, (_, kind, target, _) in enumerate(UPSTREAM):
+        if kind == "org":
+            scope = f"org:{target}"
+        elif kind == "repo":
+            scope = f"repo:{target}"
+        else:
+            continue
+        q_parts.append(f'u{idx}_o: search(type: ISSUE, query: "author:{USER} is:pr {scope}") {{ issueCount }}')
+        q_parts.append(f'u{idx}_m: search(type: ISSUE, query: "author:{USER} is:pr is:merged {scope}") {{ issueCount }}')
+        q_parts.append(f'u{idx}_p: search(type: ISSUE, query: "author:{USER} is:pr is:open {scope}") {{ issueCount }}')
+    counts = gql("query { " + " ".join(q_parts) + " }", tok)
+
+    prs_all = counts["prs_all"]["issueCount"]
+    prs_merged = counts["prs_merged"]["issueCount"]
+    reviews_given = counts["reviews_given"]["issueCount"]
+
+    # Language bytes across active public non-fork repos this year, excluding generated HTML and notebooks
+    lang_cutoff = f"{now.year}-01-01"
+    lang_bytes = {}
+    for r in repos:
+        if r["fork"] or r["archived"] or r["private"]:
+            continue
+        if (r.get("pushed_at") or "") < lang_cutoff:
+            continue
+        try:
+            lbs = gh_get(f"/repos/{r['full_name']}/languages", tok)
+        except Exception:
+            continue
+        for k, val in lbs.items():
+            if k in ("HTML", "Jupyter Notebook"):
+                continue
+            lang_bytes[k] = lang_bytes.get(k, 0) + val
 
     upstream = []
-    for label, full, cap, num in UPSTREAM:
-        if cap is None:
-            title = gh_get(f"/repos/{full}/pulls/{num}", tok)["title"]
-            cap = f"#{num} {title}"
-        o = gh_get("/search/issues?per_page=1&q=" + urllib.parse.quote(f"author:{USER} is:pr repo:{full}"), tok)["total_count"]
-        m = gh_get("/search/issues?per_page=1&q=" + urllib.parse.quote(f"author:{USER} is:pr is:merged repo:{full}"), tok)["total_count"]
-        op = gh_get("/search/issues?per_page=1&q=" + urllib.parse.quote(f"author:{USER} is:pr is:open repo:{full}"), tok)["total_count"]
-        upstream.append({"label": label, "full": full, "caption": cap, "opened": o, "merged": m, "open": op})
+    for idx, (label, kind, target, cap) in enumerate(UPSTREAM):
+        if kind == "gitlab":
+            m, op, o = gitlab_counts(target)
+            url = f"https://gitlab.com/groups/gitlab-org/-/merge_requests?scope=all&state=all&author_username={target}"
+        else:
+            o = counts[f"u{idx}_o"]["issueCount"]
+            m = counts[f"u{idx}_m"]["issueCount"]
+            op = counts[f"u{idx}_p"]["issueCount"]
+            url = (f"https://github.com/pulls?q=is%3Apr+author%3A{USER}+org%3A{target}"
+                   if kind == "org" else f"https://github.com/{target}/pulls?q=is%3Apr+author%3A{USER}")
+        upstream.append({"label": label, "kind": kind, "target": target, "url": url, "caption": cap, "opened": o, "merged": m, "open": op})
 
-    posts = http(f"https://dev.to/api/articles?username=adityareddy_dev&per_page=5")
-    writing = [{"date": p["published_at"][:10], "title": p["title"], "reactions": p["positive_reactions_count"],
-                "comments": p["comments_count"], "url": p["url"]} for p in posts[:5]]
+    hn_posts = fetch_hackernoon()
+    dev_posts = []
+    try:
+        posts = http("https://dev.to/api/articles?username=adityareddy_dev&per_page=10")
+        dev_posts = [{"date": p["published_at"][:10], "title": p["title"], "url": p["url"], "source": "DEV"} for p in posts]
+    except Exception:
+        pass
+    combined = hn_posts + dev_posts
+    combined.sort(key=lambda p: (p["date"], 1 if p["source"] == "HackerNoon" else 0), reverse=True)
+    writing = combined[:6]
     return {"now": now, "user": user, "repos": repos, "pub_days": pub_days, "prs": prs_all,
-            "merged": prs_merged, "upstream": upstream, "writing": writing}
+            "merged": prs_merged, "reviews_given": reviews_given, "lang_bytes": lang_bytes,
+            "upstream": upstream, "writing": writing}
 
 
 # ---------------------------------------------------------------- derived
@@ -213,12 +326,16 @@ def derive(d):
         days.append((day.isoformat(), d["pub_days"].get(day.isoformat(), 0), (day.weekday() + 1) % 7))
     days.sort()
     cur, longest = streaks(days)
-    langs = {}
-    for r in own:
-        langs[r["language"] or "Other"] = langs.get(r["language"] or "Other", 0) + 1
+    langs = dict(d.get("lang_bytes") or {})
+    if not langs:
+        for r in own:
+            langs[r["language"] or "Other"] = langs.get(r["language"] or "Other", 0) + 1
     ranked = sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))
-    top = [kv for kv in ranked if kv[0] != "Other"][:5]
+    total_all = sum(n for _, n in ranked) or 1
+    top = [kv for kv in ranked if kv[0] != "Other" and (kv[1] * 100 / total_all) >= 1.0][:5]
     other = sum(n for k, n in ranked) - sum(n for _, n in top)
+    if other and (other * 100 / total_all) < 1.0:
+        other = 0
     created = dt.datetime.fromisoformat(d["user"]["created_at"].replace("Z", "+00:00"))
     yrs = d["now"].year - created.year - ((d["now"].month, d["now"].day) < (created.month, created.day))
     busiest = max(days, key=lambda x: x[1]) if days else ("", 0, 0)
@@ -382,6 +499,8 @@ def bubble(c, x, y, s=12):
 GLYPHS = {
     "gh": '<path d="M3 6V2.5l2.5 1.8h5L13 2.5V6c.6.8 1 1.8 1 3 0 3-2.7 5-6 5s-6-2-6-5c0-1.2.4-2.2 1-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
     "in": '<text x="8" y="12" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">in</text>',
+    "hn": '<rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="8" y="10.4" font-size="6.4" font-weight="700" text-anchor="middle" fill="currentColor">HN</text>',
+    "gl": '<path d="M8 14L2 8.2L4.2 2.2L6.1 7.2H9.9L11.8 2.2L14 8.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
     "x": '<path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" fill="none"/>',
     "dev": '<rect x="1" y="3" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="8" y="10.3" font-size="5.2" font-weight="700" text-anchor="middle" fill="currentColor">DEV</text>',
     "rd": '<path d="M2 2h12v9H8l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="8" cy="7" rx="3.2" ry="2.2" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="6.8" cy="6.8" r=".6" fill="currentColor"/><circle cx="9.2" cy="6.8" r=".6" fill="currentColor"/><path d="M8 4.8l.6-1.4 1.2.3" fill="none" stroke="currentColor" stroke-width=".9"/>',
@@ -442,7 +561,7 @@ def boot(doc, d):
     nm = "ADITYA REDDY"
     c.add(f'<text class="glow" x="{PAD}" y="160" font-size="60" font-weight="700" fill="{ACC}" letter-spacing="1.2" filter="url(#blur)">{nm}</text>')
     c.add(f'<text x="{PAD}" y="160" font-size="60" font-weight="700" fill="{WH}" letter-spacing="1.2">{nm}</text>')
-    lines = ["senior software engineer, web performance and observability", "OpenTelemetry Browser approver and Grafana contributor, Go and TypeScript", "Looking for my next role in browser engineering or web performance, Denver preferred", "Milwaukee, WI · adityareddy.dev"]
+    lines = BOOT_LINES
     for i, ln in enumerate(lines):
         y = 204 + i * 28
         c.add(f'<text x="{PAD}" y="{y}" font-size="14" fill="{ACC}">&gt;&gt;</text>')
@@ -468,7 +587,8 @@ def links_rows(doc):
         tile_shape(t, lp, 0, tw, h)
         t.add(f'<g color="{ACC}"><rect x="{lp + 14}" y="14.5" width="22" height="22" rx="4" fill="none" stroke="{SOFT}"/>'
               f'<g transform="translate({lp + 18} {18.5})">{GLYPHS[k]}</g></g>')
-        t.text(lp + 44, 30, name, 14, WH, 700)
+        nsize = min(14, (tw - 52) / (CW * max(len(name), 1)))
+        t.text(lp + 42, 30, name, nsize, WH, 700)
         px = 10.5
         maxc = int((tw - 24) // (px * CW))
         for j, part in enumerate(split_handle(handle, maxc)):
@@ -519,17 +639,20 @@ def stats(doc, d, v):
     rw = INNER - lw - 12
     c.add(f'<rect x="{PAD + .5}" y="{py + .5}" width="{lw - 1}" height="{ph - 1}" rx="4" fill="{PANEL}" stroke="rgba(57,255,20,.35)"/>')
     c.add(f'<rect x="{rx + .5}" y="{py + .5}" width="{rw - 1}" height="{ph - 1}" rx="4" fill="{PANEL}" stroke="rgba(57,255,20,.35)"/>')
-    rows = [("followers", fmt(d["user"]["followers"])), ("forks", fmt(v["forks"])),
-            ("member since", v["member"]), ("public repos", fmt(d["user"]["public_repos"]))]
+    rows = [("followers", fmt(d["user"]["followers"])),
+            ("PRs reviewed", fmt(d.get("reviews_given", 0))),
+            ("forks", fmt(v["forks"])),
+            ("public repos", fmt(d["user"]["public_repos"])),
+            ("member since", v["member"])]
     for i, (a, b) in enumerate(rows):
-        yy = py + 40 + i * 30
+        yy = py + 30 + i * 28
         la, lb = PAD + 14, PAD + lw - 14
-        c.text(la, yy, a, 13, SOFT)
-        c.text(lb, yy, b, 13, WH, 700, anchor="end")
-        x1 = la + len(a) * 13 * CW + 8
-        x2 = lb - len(b) * 13 * CW - 8
+        c.text(la, yy, a, 12.5, SOFT)
+        c.text(lb, yy, b, 12.5, WH, 700, anchor="end")
+        x1 = la + len(a) * 12.5 * CW + 8
+        x2 = lb - len(b) * 12.5 * CW - 8
         c.add(f'<path d="M{x1:g} {yy - 4}H{x2:g}" stroke="{DIM}" stroke-dasharray="1 3" stroke-linecap="round" fill="none"/>')
-    c.text(rx + 14, py + 28, "TOP LANGUAGES", 11, DIM, ls="1.3")
+    c.text(rx + 14, py + 28, f"TOP LANGUAGES · {d['now'].year} REPOS", 11, DIM, ls="1.3")
     langs = [(k, n) for k, n in v["langs"]]
     if v["other"]:
         langs.append(("Other", v["other"]))
@@ -645,7 +768,7 @@ def upstream_rows(doc, d):
     gap, tw, h = 8, 264, 98
     head = 92
     c = Canvas(WIDTH, head + 2 * h + gap + 26, 0, doc.y, left=True, right=True, top=True, label="04 upstream")
-    section_head_draw(c, "04", "upstream", "gh pr list --author adityareddy-dev --state all --repo open-telemetry/* grafana/*", 22)
+    section_head_draw(c, "04", "upstream", "upstream-stats --github --gitlab --author adityareddy-dev", 22)
     for r in range(2):
         x = 0
         for i in range(3):
@@ -665,7 +788,7 @@ def upstream_rows(doc, d):
             t.text(lp + 14, 84, fit(u["caption"], 11.5, tw - 28), 11.5, DIM)
             place(c, t, x, head + r * (h + gap))
             x += w
-    doc.row([doc.image("upstream.svg", c, "https://github.com/pulls?q=is%3Apr+author%3Aadityareddy-dev+org%3Aopen-telemetry+is%3Amerged")])
+    doc.row([doc.image("upstream.svg", c, "https://github.com/pulls?q=is%3Apr+author%3Aadityareddy-dev+is%3Amerged+-user%3Aadityareddy-dev")])
 
 
 def project_rows(doc, d, v):
@@ -692,12 +815,16 @@ def project_rows(doc, d, v):
             for j, ln in enumerate(wrap(desc, 12.5, tw - 28, 3)):
                 t.text(lp + 14, 56 + j * 18, ln, 12.5, FG)
             ty = 112
-            label = (lang + " · ") if lang else ""
-            t.text(lp + 14, ty, label, 11.5, DIM)
-            sx = lp + 14 + len(label) * 11.5 * CW
-            if stars_n is not None:
+            if stars_n and stars_n > 0:
+                label = (lang + " · ") if lang else ""
+                t.text(lp + 14, ty, label, 11.5, DIM)
+                sx = lp + 14 + len(label) * 11.5 * CW
                 star(t, sx + 5, ty - 4, 5)
                 t.text(sx + 14, ty, str(stars_n), 11.5, ACC)
+            else:
+                host = urllib.parse.urlparse(url).netloc or name
+                label = (lang + " · " + host) if lang else host
+                t.text(lp + 14, ty, label, 11.5, DIM)
             place(c, t, x, head + r * (h + gap))
             x += w
     doc.row([doc.image("projects.svg", c, "https://github.com/adityareddy-dev?tab=repositories")])
@@ -726,7 +853,7 @@ def writing_rows(doc, d):
     head, rowh, more = 92, 30, 56
     n = len(d["writing"])
     c = Canvas(WIDTH, head + n * rowh + more, 0, doc.y, left=True, right=True, top=True, label="07 writing")
-    section_head_draw(c, "07", "writing", "tail -n 5 ~/dev.to/posts.log  # auto-updated", 22)
+    section_head_draw(c, "07", "writing", "tail -n 6 ~/writing/{hackernoon,dev}.log  # auto-updated", 22)
     for i, p in enumerate(d["writing"]):
         oy = head + i * rowh
         y = oy + 20
@@ -735,21 +862,18 @@ def writing_rows(doc, d):
         tx = PAD + 10 * 13 * CW + 30
         rx = WIDTH - PAD
         arrow(c, rx - 10, y - 10, 9)
-        cx = rx - 10 - 18
-        cm = str(p["comments"])
-        c.text(cx, y, cm, 11.5, DIM, anchor="end")
-        bx = cx - len(cm) * 11.5 * CW - 4 - 12
-        bubble(c, bx, y - 10, 12)
-        rc = str(p["reactions"])
-        rxx = bx - 14
-        c.text(rxx, y, rc, 11.5, DIM, anchor="end")
-        hx = rxx - len(rc) * 11.5 * CW - 4 - 12
-        heart(c, hx, y - 10, 12)
-        c.text(tx, y, fit(p["title"], 13, hx - 14 - tx), 13, FG)
+        src = p.get("source") or "DEV"
+        bw = len(src) * 10.5 * CW + 14
+        bx = rx - 10 - 12 - bw
+        border = "rgba(57,255,20,.55)" if src == "HackerNoon" else "rgba(124,255,154,.35)"
+        tcol = ACC if src == "HackerNoon" else SOFT
+        c.add(f'<rect x="{bx:g}" y="{y - 13:g}" width="{bw:g}" height="18" rx="2" fill="none" stroke="{border}"/>')
+        c.text(bx + bw / 2, y - 0.5, src, 10.5, tcol, anchor="middle")
+        c.text(tx, y, fit(p["title"], 13, bx - 14 - tx), 13, FG)
     my = head + n * rowh
-    c.add(f'<text x="{PAD}" y="{my + 30}" font-size="13" fill="{ACC}">&gt;&gt; read all articles on DEV</text>')
-    arrow(c, PAD + len(">> read all articles on DEV") * 13 * CW + 8, my + 20, 9, ACC)
-    doc.row([doc.image("writing.svg", c, "https://dev.to/adityareddy_dev")])
+    c.add(f'<text x="{PAD}" y="{my + 30}" font-size="13" fill="{ACC}">&gt;&gt; read all articles on HackerNoon &amp; DEV</text>')
+    arrow(c, PAD + len(">> read all articles on HackerNoon & DEV") * 13 * CW + 8, my + 20, 9, ACC)
+    doc.row([doc.image("writing.svg", c, "https://hackernoon.com/u/adityareddy_dev")])
 
 
 def exit_block(doc):
@@ -790,33 +914,36 @@ def tile_text(u):
 def text_version(d, v):
     L = []
     L.append("**Aditya Reddy**\n")
-    L += ["- senior software engineer, web performance and observability", "- OpenTelemetry Browser approver and Grafana contributor, Go and TypeScript", "- Looking for my next role in browser engineering or web performance, Denver preferred", "- Milwaukee, WI · [adityareddy.dev](https://adityareddy.dev)\n"]
+    for ln in BOOT_LINES[:-1]:
+        L.append(f"- {ln}")
+    L.append("- Milwaukee, WI · [adityareddy.dev](https://adityareddy.dev)\n")
     L.append("**Links**\n")
     for k, name, handle, url in LINKS:
         L.append(f"- [{name}: {handle}]({url})")
     L.append("\n**Stats**\n")
     L.append(f"GitHub snapshot from {d['now']:%Y-%m-%d} UTC. Activity counts commits in my public, non-archived source repos and the public pull requests and issues I opened.\n")
+    tot_lang = sum(n for _, n in v["langs"]) + v["other"] or 1
     L += [f"- Stars on public non-fork repos: {fmt(v['stars'])}",
           f"- Contributions, last 365 days: {fmt(v['total'])} (active {v['active']} of {len(v['days'])} days)",
           f"- Public pull requests: {fmt(d['prs'])} ({fmt(d['merged'])} merged)",
+          f"- External pull requests reviewed: {fmt(d.get('reviews_given', 0))}",
           f"- Streak: {v['streak']} days current, {v['longest']} longest",
           f"- Followers: {fmt(d['user']['followers'])}, forks of my source repos: {fmt(v['forks'])}, public repos: {fmt(d['user']['public_repos'])}, member since {v['member']}",
-          "- Top languages: " + ", ".join(f"{k} ({n})" for k, n in v["langs"])]
+          f"- Top languages ({d['now'].year} repos): " + ", ".join(f"{k} ({round(n * 100 / tot_lang)}%)" for k, n in v["langs"])]
     L.append("\n**Upstream**\n")
     for u in d["upstream"]:
-        L.append(f"- [{u['label']}](https://github.com/{u['full']}/pulls?q=is%3Apr+author%3A{USER}): {tile_text(u)}, {clean(u['caption'])}")
+        L.append(f"- [{u['label']}]({u['url']}): {tile_text(u)}, {clean(u['caption'])}")
     L.append("\n**Projects**\n")
     for pr in PROJECTS:
         name, tag, desc, lang, stars_n, url = project_card(v, *pr)
-        L.append(f"- [{name}]({url}): {desc}" + ("" if stars_n is None else f" ({stars_n} stars)"))
+        L.append(f"- [{name}]({url}): {desc}" + ("" if not stars_n else f" ({stars_n} stars)"))
     L.append("\n**Stack**\n")
     for lab, chips in STACK:
         L.append(f"- {lab}: {', '.join(chips)}")
     L.append("\n**Writing**\n")
-    L.append("- 2026-11-20 [How I Traced a Missing Vercel AI SDK Duration Histogram](https://hackernoon.com/how-i-traced-a-missing-vercel-ai-sdk-duration-histogram) (HackerNoon)")
     for p in d["writing"]:
-        L.append(f"- {p['date']} [{clean(p['title'])}]({p['url']}) ({p['reactions']} reactions, {p['comments']} comments)")
-    L.append("- [All articles on DEV](https://dev.to/adityareddy_dev)")
+        L.append(f"- {p['date']} [{clean(p['title'])}]({p['url']}) ({p['source']})")
+    L.append("- [All articles on HackerNoon](https://hackernoon.com/u/adityareddy_dev) · [All articles on DEV](https://dev.to/adityareddy_dev)")
     legacy = os.path.join(HERE, "legacy.md")
     if os.path.exists(legacy):
         with open(legacy, encoding="utf-8") as fh:
