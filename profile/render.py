@@ -39,18 +39,18 @@ CW = 0.6  # JetBrains Mono advance in em
 
 BOOT_LINES = [
     "senior software engineer, web performance and observability",
-    "OpenTelemetry Browser approver · IEEE Senior Member · Go & TypeScript",
-    "3 published security advisories · #9 HackerNoon Engineering Top Writer",
+    "OpenTelemetry approver (Browser, GenAI, Conformance, Explorer) · IEEE Senior Member",
+    "6 published security advisories · GitLab Notable Contributor · HackerNoon Top Writer",
     "Milwaukee, WI · adityareddy.dev",
 ]
 
 UPSTREAM = [
-    ("open-telemetry/*", "org", "open-telemetry", "Browser approver · SDK & Collector"),
-    ("gitlab-org/*", "gitlab", "adityareddy.dev", "Level 3 · frontend & import"),
+    ("open-telemetry/*", "org", "open-telemetry", "approver in four projects"),
+    ("gitlab-org/*", "gitlab", "adityareddy.dev", "Level 4 · 19.7 Notable Contributor"),
     ("prometheus-community", "org", "prometheus-community", "kube-prometheus-stack & Helm"),
     ("GoogleChrome/web-vitals", "repo", "GoogleChrome/web-vitals", "INP timing & browser vitals"),
     ("elastic/*", "org", "elastic", "Kibana & browser RUM fixes"),
-    ("grafana/*", "org", "grafana", "Alloy, Mimir, k6 & Faro Web SDK"),
+    ("grafana/*", "org", "grafana", "Alloy, Mimir, k6, Faro, Pyroscope"),
 ]
 PROJECTS = [
     ("deskstudio", "OPEN SOURCE", "Your own design studio inside the coding agent you already use. deskstudio.ai"),
@@ -86,7 +86,20 @@ LINKS = [
     ("dev", "DEV", "@adityareddy_dev", "https://dev.to/adityareddy_dev"),
     ("mail", "Email", "hello@adityareddy.dev", "mailto:hello@adityareddy.dev"),
 ]
+# articles on sites this script has no feed for, newest first
+OTHER_WRITING = [
+    {"date": "2026-12-17", "title": "Instrumenting Spring Boot 4 with the OpenTelemetry starter and Micrometer",
+     "url": "https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/", "source": "CNCF Blog"},
+    {"date": "2026-12-07", "title": "From a Web Vitals Callback to a Log Record: A Data Model for INP in OpenTelemetry",
+     "url": "https://dzone.com/articles/opentelemetry-inp-attribution", "source": "DZone"},
+    {"date": "2026-12-05", "title": "Event Timing saw a 208 ms click. WebMCP left zero entries.",
+     "url": "https://calendar.perfplanet.com/2026/event-timing-208-ms-click-webmcp/", "source": "Web Performance Calendar"},
+]
 HACKERNOON_FALLBACK = [
+    {"date": "2026-12-11", "title": "Meet the Writer: Aditya Reddy on Desk Studio, Slow Clicks and Browser Traces",
+     "url": "https://hackernoon.com/meet-the-writer-aditya-reddy-on-desk-studio-slow-clicks-and-browser-traces", "source": "HackerNoon"},
+    {"date": "2026-12-08", "title": "I Reported Three Browser Telemetry Bugs in Packages With 12.9M Weekly Downloads",
+     "url": "https://hackernoon.com/i-reported-three-browser-telemetry-bugs-in-packages-with-129m-weekly-downloads", "source": "HackerNoon"},
     {"date": "2026-11-26", "title": "I Built a React Tool to Trace Where a 464 ms Click Spent Its Time",
      "url": "https://hackernoon.com/i-built-a-react-tool-to-trace-where-a-464-ms-click-spent-its-time", "source": "HackerNoon"},
     {"date": "2026-11-20", "title": "How I Traced a Missing Vercel AI SDK Duration Histogram",
@@ -178,7 +191,7 @@ def public_days(repos, tok, now):
 
 
 def gitlab_counts(username):
-    base = f"https://gitlab.com/api/v4/merge_requests?author_username={urllib.parse.quote(username)}&scope=all&per_page=1"
+    base = f"https://gitlab.com/api/v4/groups/gitlab-org/merge_requests?author_username={urllib.parse.quote(username)}&scope=all&per_page=1"
 
     def total(state):
         CALLS["n"] += 1
@@ -190,7 +203,7 @@ def gitlab_counts(username):
         op = total("opened")
         return m, op, m + op
     except Exception:
-        return 33, 19, 52
+        return 61, 5, 66
 
 
 def fetch_hackernoon():
@@ -291,7 +304,7 @@ def fetch():
         dev_posts = [{"date": p["published_at"][:10], "title": p["title"], "url": p["url"], "source": "DEV"} for p in posts]
     except Exception:
         pass
-    combined = hn_posts + dev_posts
+    combined = OTHER_WRITING + hn_posts + dev_posts
     combined.sort(key=lambda p: (p["date"], 1 if p["source"] == "HackerNoon" else 0), reverse=True)
     writing = combined[:6]
     return {"now": now, "user": user, "repos": repos, "pub_days": pub_days, "prs": prs_all,
@@ -853,7 +866,7 @@ def writing_rows(doc, d):
     head, rowh, more = 92, 30, 56
     n = len(d["writing"])
     c = Canvas(WIDTH, head + n * rowh + more, 0, doc.y, left=True, right=True, top=True, label="07 writing")
-    section_head_draw(c, "07", "writing", "tail -n 6 ~/writing/{hackernoon,dev}.log  # auto-updated", 22)
+    section_head_draw(c, "07", "writing", "tail -n 6 ~/writing/*.log", 22)
     for i, p in enumerate(d["writing"]):
         oy = head + i * rowh
         y = oy + 20
